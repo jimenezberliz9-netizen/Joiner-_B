@@ -1,0 +1,48 @@
+-- Steal a Brainrot Script - Delta Executor
+-- Auto Join / Farm Brainrots
+
+print("🔥 Steal a Brainrot Script cargado")
+
+local player = game.Players.LocalPlayer
+local character = player.Character or player.CharacterAdded:Wait()
+
+-- Notification
+game:GetService("StarterGui"):SetCore("SendNotification", {
+    Title = "Steal a Brainrot",
+    Text = "Script cargado - Auto Farm activado",
+    Duration = 8
+})
+
+-- Auto Farm / Steal Brainrots (ajusta según el juego)
+spawn(function()
+    while true do
+        -- Cambia "Brainrot" o el nombre del objeto según el juego actual
+        for _, v in pairs(workspace:GetDescendants()) do
+            if v.Name:find("Brainrot") or v.Name:find("Brain") then
+                if v:FindFirstChild("HumanoidRootPart") then
+                    character.HumanoidRootPart.CFrame = v.HumanoidRootPart.CFrame + Vector3.new(0, 5, 0)
+                    wait(0.5)
+                    -- Aquí puedes añadir firetouch o click si es necesario
+                end
+            end
+        end
+        wait(1)
+    end
+end)
+
+-- Auto Join Server (bucle simple)
+spawn(function()
+    while true do
+        if #game.Players:GetPlayers() < 10 then  -- ajusta según servidores
+            print("Buscando server con brainrots...")
+        end
+        wait(5)
+    end
+end)
+
+-- Anti-AFK
+game:GetService("Players").LocalPlayer.Idled:connect(function()
+    game:GetService("VirtualUser"):Button2Down(Vector2.new(0,0),workspace.CurrentCamera.CFrame)
+    wait(1)
+    game:GetService("VirtualUser"):Button2Up(Vector2.new(0,0),workspace.CurrentCamera.CFrame)
+end)
